@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ article.title }}</h1>
+
+<p>カテゴリー: {{ article.category.name }}</p>
+<p>作成者: {{ article.author.username }}</p>
+<p>投稿日: {{ article.posted_at }}</p>
+
+{% if article.thumbnail %}
+    <img src="{{ article.thumbnail.url }}" alt="{{ article.title }}" class="img-fluid">
+{% endif %}
+
+<p>{{ article.content }}</p>
+
+<a href="{% url 'news:index' %}">記事一覧に戻る</a>
+
+<!-- 投稿者本人だけ削除リンクを表示 -->
+{% if request.user == article.author %}
+    <a href="{% url 'news:delete' article.pk %}" class="btn btn-danger">削除</a>
+{% endif %}
+{% endblock %}

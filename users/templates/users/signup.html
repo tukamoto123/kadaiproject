@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 450px; margin-top: 40px;">
+    <h2 class="mb-4 text-center">Sign Up</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+    </form>
+
+    <div class="text-center mt-3">
+        <a href="{% url 'users:login' %}">ログインはこちら</a>
+    </div>
+
+    <!-- ここを追加 -->
+    <div class="text-center mt-3">
+        <a href="{% url 'news:index' %}">トップページに戻る</a>
+    </div>
+</div>
+{% endblock %}

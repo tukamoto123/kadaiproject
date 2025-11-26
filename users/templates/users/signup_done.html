@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}サインアップ完了{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>サインアップ完了</h1>
+    <p>アカウントの登録が完了しました。下のリンクからログインしてください。</p>
+    <a href="{% url 'users:login' %}" class="btn btn-primary">ログインページへ</a>
+</div>
+{% endblock %}

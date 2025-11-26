@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}お問い合わせ{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-4">お問い合わせ</h2>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">送信する</button>
+  </form>
+</div>
+{% endblock %}

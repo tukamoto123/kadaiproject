@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}User News{% endblock %}
+{% block content %}
+<h2>Articles by {{ target_user.username }}</h2>
+{% include "news/news_list.html" %}
+{% endblock %}
